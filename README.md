@@ -315,3 +315,153 @@ if (Objects.equals(student.city(), cityName))
 Оба указали на одинаковую оценку производительности O(n). Предложили использовать Object(equals). DeepSeek предложил
 добавить аннотации. YandexGPT указал на проблему пробелов и предложил использовать `trim()`. YandexGPT раскритиковал
 имя переменной и предложил другие названия. YandexGPT более обширно сделал ревью кода.
+
+## Технологический стек проекта
+
+### Языки и платформы
+- Java 25 LTS — основной язык
+- Gradle (через Gradle Wrapper) — система сборки
+
+### Инструменты качества кода
+- Checkstyle — статический анализ стиля (config/checkstyle/checkstyle.xml, ./gradlew checkstyleMain)
+- JUnit 5 — тесты (./gradlew test)
+
+### CI/CD
+- GitHub Actions — Checkstyle и тесты на каждый коммит (.github/workflows/)
+
+### Правила кода
+- Стиль: Google Java Style (через Checkstyle)
+- Коммиты: Conventional Commits (feat:, fix:, docs:)
+- Ветки: feature/DVT-X, master — основная; PR обязателен для слияния
+
+## Личный глоссарий терминов Dev Tools
+
+### Категория: Java-экосистема
+#### JDK — Java Development Kit
+**Определение:** Development environment for building Java applications; includes javac, jar, javadoc.
+**Контекст:** нужен для компиляции кода в байт-код и сборки проекта.
+**Пример:** java -version проверяет версию; в IDEA Project SDK указывает на установленный JDK.
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### JRE — Java Runtime Environment
+**Определение:** Layer that providers the minimum requirements for executing JVP apps
+**Контекст:** нужен для запуска скомпилированных Java программ на компьютере пользователя
+**Пример:**  java -jar App.jar запускает приложение
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### JVM — Java Runtime Environment
+**Определение:** Layer that providers the minimum requirements for executing JVP apps
+**Контекст:** нужен для запуска скомпилированных Java программ на компьютере пользователя
+**Пример:**  java -jar App.jar запускает приложение
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+#### JVM — Java Virtual Machine
+**Определение:** Engine that executes Java bytecode and providers runtime environment with memory
+management and platform independence
+**Контекст:** интерпретирует или компилирует байт-код в машинный код
+**Пример:**  java -jar App.jar запускает JVM, опции -Xmx512m задают размер памяти
+**Источник:** https://docs.oracle.com/en/java/javase/
+
+### Категория: Инструменты разработки
+#### Git — Git
+**Определение:** Version control system that tracks changes in source code
+**Контекст:** используется для управления версиями кода, отслеживанием изменений, работа в команде при помощи веток
+**Пример:**  git init создает репозиторий, git commit -m "text..." сохраняет изменения, git push отправляет изменения в
+удаленный репозиторий
+**Источник:** https://git-scm.com/docs
+
+#### IDE - Integrated Development Environment
+**Определение:** Software app for software development, code editor, debugger, and build tools
+**Контекст:** объединяет инструменты разработки в одной программе: написание кода, отладка, изменения кода, компиляция, 
+рефакторинг
+**Пример:** IntelliJ Idea, VS Code
+**Источник:** https://www.jetbrains.com/idea/
+
+#### SDK - Software Development Kit
+**Определение:** A collection of tools, libraries, docs, and code samples that developers use to create apps 
+**Контекст:** предоставляет все необходимое для разработки под определенную платформу. API, компиляторы, примеры кода
+**Пример:** Android SDK, AWS SDK, Spriing
+**Источник:** https://www.oracle.com/java/technologies/
+
+#### Gradle Wrapper - Gradle Wrapper
+**Определение:** A script that invokes a declared version of Gradle, downloading it automatically
+if necessary, to standardize builds across different environments
+**Контекст:** рекомендуемый способ выполнения сборки Gradle, вместо установленного Gradle использует скрипт, который 
+гарантирует, что все разработчики и CI-серверы используют одну и туже версию Gradle
+**Пример:** ./gradlew build - запускает сборку, автоматически скачивая нужную версию при первом использовании. 
+**Источник:** https://docs.gradle.org/current/userguide/gradle_wrapper.html
+
+#### Build Tool - Build Tool
+**Определение:** Automates compiling, testing, packaging and dependency management
+**Контекст:** преобразует код в готовый артефакт, подтягивает библиотеки из репозиториев
+**Пример:** Gradle (./gradlew build) или Maven (mvn package)
+**Источник:** https://gradle.org/
+
+#### Checkstyle - Checkstyle
+**Определение:** Tool for checking Java code against style rules.
+**Контекст:** проверяет соблюдение Java Code Conventions (отступы, пробелы и т.д)
+**Пример:** mvn checkstyle:check
+**Источник:** https://checkstyle.sourceforge.io/
+
+#### Debug - Debug
+**Определение:**  Process of finding and fixing errors or bugs in code.
+**Контекст:** позволяет выполнять код пошагово, смотреть значения переменных и ставить брейкпоинты
+**Пример:** breakpoint в IDEA
+**Источник:** https://www.jetbrains.com/help/idea/debugging-code.html
+
+### Категория: Процессы и практики
+#### Repository - Repository
+**Определение:** Storage for source code with fill version history
+**Контекст:** хранилище кода с историей изменения
+**Пример:** git clone <url> - клонирует репозиторий
+**Источник:** https://git-scm.com/docs
+
+#### Commit - Commit
+**Определение:** A snapshot of changes in the repository with a unique hash and message
+**Контекст:** фиксирует изменения в локальное репозитории, создает точку для возврата
+**Пример:** git commit -m "message"
+**Источник:** https://git-scm.com/docs/git-commit
+
+#### Branch - Branch
+**Определение:** A separate line of development that diverges from main codebase
+**Контекст:** позволяет разрабатывать код параллельно, не затрагивая основную ветку
+**Пример:** git checkout -b new-branch - создает новую ветку и переключается на нее
+**Источник:** https://git-scm.com/docs/git-branch
+
+#### Pull Request - Pull Request
+**Определение:** A request to merge changes from one branch into another
+**Контекст:** прелагает изменения в репозиторий, позволяет комментировать код до слияния
+**Пример:** git pr create - создание PR в GitHub
+**Источник:** https://docs.github.com/en/pull-requests
+
+#### Code Review - Code Review
+**Определение:** Checking code for bugs, quality and standards before merging
+**Контекст:** проверка изменений через PR, исправления замечаний
+**Пример:** Комментарии в Pull Request от ревьювера
+**Источник:** https://docs.github.com/en/pull-requests
+
+#### CI/CD - Continuous Integration / Continuous Deployment
+**Определение:** Practices of automating code integration, testing, and deployment
+**Контекст:** автоматическая сборка при каждом коммите и автоматический деплой в окружении
+**Пример:** GitHub Actions
+**Источник:** https://about.gitlab.com/topics/ci-cd/
+
+## Вопросы по сложным терминам
+### Вопрос 1: В чем различие JDK - JRE - JVM?
+**Задача:** понять иерархию и назначение каждого компонента, понимать, что используется для разработки, 
+а что для запуска приложений
+**Контекст:** встретил при настройке проекта
+**Ограничения:** использование Oracle Docs и StackOverflow
+**Ожидаемый результат:** JDK = JRE + инструменты - для разработчика, JRE = JVM + библиотеки классов - для запуска,
+JVM = исполняет байткод - для кроссплатформенности
+**Критерии успеха:** могу объяснить разницу кратко и понятно
+
+### Вопрос 2: Что такое Pull Request и какой его механизм?
+**Задача:** понять, зачем нужен PR и его жизненный цикл 
+**Контекст:** встретил в проекте, научился создавать PR, создавать название и описание PR
+**Ограничения:** умею создавать PR
+**Ожидаемый результат:** четкое понимание жизненного цикла:
+ветка с фичей - коммит - пуш в удаленный репозиторий - открытие PR на GitHub - ревью от коллег - мёрдж - удаление ветки
+после слияния.
+**Критерии успеха:** самостояельно создаю PR, понимаю что пушить в master напрямую нельзя
+
