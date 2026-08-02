@@ -40,4 +40,24 @@ public class ProgressTracker {
     Mentee[] mentees = {mentee1, mentee2, mentee3};
     calculateTotalProgress(mentees);
   }
+
+  /**
+   * Средний процент прохождения по всем mentee.
+   *
+   * @throws IllegalArgumentException если массив пуст
+   */
+  public static double averageProgressPercent(Mentee[] mentees) {
+    if (mentees == null || mentees.length == 0) {
+      throw new IllegalArgumentException("Пустой список mentee");
+    }
+
+    double totalPercent = 0.0;
+
+    for (Mentee mentee : mentees) {
+      double percent = mentee.completedLessons() * 100.0 / mentee.totalLessons();
+      totalPercent += percent;
+    }
+
+    return totalPercent / mentees.length;
+  }
 }
