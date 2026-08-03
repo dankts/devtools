@@ -104,10 +104,11 @@ class ProgressLoopTest {
   }
 
   @Test
-  void shouldThrownException_whenMenteesListIsEmpty() {
+  void shouldThrowException_whenMenteesListIsEmpty() {
     Mentee[] mentees = new Mentee[0];
     assertThatThrownBy(() -> ProgressTracker.averageProgressPercent(mentees))
-        .isInstanceOf(IllegalArgumentException.class);
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("Пустой список");
   }
 
   @Test
